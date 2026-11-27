@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería Fotográfica | EcoPutumayo Expeditions</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- Navegación principal -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top" aria-label="Navegación principal">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="fs-4">🌿</span>
+        <span>EcoPutumayo</span>
+      </a>
+
+      <div class="d-flex align-items-center order-lg-3 gap-2">
+        <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Cambiar modo claro u oscuro" title="Cambiar tema">
+          <i id="theme-icon" class="bi bi-moon-stars-fill"></i>
+        </button>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPrincipal" aria-controls="navbarPrincipal" aria-expanded="false" aria-label="Abrir navegación">
+          <i class="bi bi-list fs-2 text-success"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2" id="navbarPrincipal">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link" href="destinos.html">Destinos y Rutas</a></li>
+          <li class="nav-item"><a class="nav-link" href="galeria.html">Galería</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a href="contacto.html" class="btn btn-eco-accent btn-sm px-3">Reservar Tour</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Encabezado de la Galería -->
+  <header class="py-5 text-center position-relative overflow-hidden" style="background: radial-gradient(circle at top, rgba(82, 183, 136, 0.18), transparent 75%);">
+    <div class="container py-lg-3 animate-fade-in">
+      <span class="eco-badge mb-2"><i class="bi bi-camera"></i> Registro Fotográfico</span>
+      <h1 class="display-5 fw-bold text-success mb-3" style="color: var(--color-primary) !important;">Ventana Visual a la Selva Viva</h1>
+      <p class="lead text-muted mx-auto" style="max-width: 720px;">
+        Explora las postales capturadas en nuestras expediciones. Haz clic en cualquier imagen para abrir el visor interactivo de alta resolución.
+      </p>
+
+      <!-- Botones de filtro de la galería -->
+      <div class="d-flex flex-wrap justify-content-center gap-2 mt-4" role="group" aria-label="Filtro de fotografías">
+        <button type="button" class="btn btn-sm btn-eco-primary gallery-filter-btn active" data-filter="all">Todas</button>
+        <button type="button" class="btn btn-sm btn-eco-outline gallery-filter-btn" data-filter="cascadas">Cascadas y Ríos</button>
+        <button type="button" class="btn btn-sm btn-eco-outline gallery-filter-btn" data-filter="fauna">Biodiversidad</button>
+        <button type="button" class="btn btn-sm btn-eco-outline gallery-filter-btn" data-filter="comunidad">Gente y Saberes</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Grilla interactiva de imágenes -->
+  <main class="py-5">
+    <div class="container">
+      <div class="row g-4" id="gallery-container">
+
+        <!-- Foto 1 -->
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="cascadas">
+          <div class="glass-card position-relative overflow-hidden rounded-4 group-hover-effect">
+            <a href="#" class="gallery-zoom-trigger d-block" 
+               data-bs-toggle="modal" 
+               data-bs-target="#lightboxModal"
+               data-img-src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1200&q=85"
+               data-img-title="Pozas Esmeraldas del Fin del Mundo"
+               data-img-location="Mocoa, Putumayo">
+              <div style="height: 280px;">
+                <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=700&q=80" 
+                     class="w-100 h-100 object-fit-cover transition-transform" alt="Pozas cristalinas del río">
+              </div>
+              <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);">
+                <span class="badge bg-success mb-1">Cascadas y Ríos</span>
+                <h6 class="mb-0 fw-bold">Pozas Esmeraldas</h6>
+                <small class="text-light opacity-75"><i class="bi bi-geo-alt"></i> Mocoa, Putumayo</small>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Foto 2 -->
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="fauna">
+          <div class="glass-card position-relative overflow-hidden rounded-4">
+            <a href="#" class="gallery-zoom-trigger d-block" 
+               data-bs-toggle="modal" 
+               data-bs-target="#lightboxModal"
+               data-img-src="https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=1200&q=85"
+               data-img-title="Fauna Silvestre en Libertad"
+               data-img-location="Centro Experimental Amazónico">
+              <div style="height: 280px;">
+                <img src="https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=700&q=80" 
+                     class="w-100 h-100 object-fit-cover" alt="Fauna amazónica">
+              </div>
+              <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);">
+                <span class="badge bg-warning text-dark mb-1">Biodiversidad</span>
+                <h6 class="mb-0 fw-bold">Fauna del Piedemonte</h6>
+                <small class="text-light opacity-75"><i class="bi bi-geo-alt"></i> Reserva CEA</small>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Foto 3 -->
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="cascadas">
+          <div class="glass-card position-relative overflow-hidden rounded-4">
+            <a href="#" class="gallery-zoom-trigger d-block" 
+               data-bs-toggle="modal" 
+               data-bs-target="#lightboxModal"
+               data-img-src="https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?auto=format&fit=crop&w=1200&q=85"
+               data-img-title="Torrente Principal Cascada Fin del Mundo"
+               data-img-location="Serranía de los Churumbelos">
+              <div style="height: 280px;">
+                <img src="https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?auto=format&fit=crop&w=700&q=80" 
+                     class="w-100 h-100 object-fit-cover" alt="Caída de agua libre">
+              </div>
+              <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);">
+                <span class="badge bg-success mb-1">Cascadas y Ríos</span>
+                <h6 class="mb-0 fw-bold">Abismo del Fin del Mundo</h6>
+                <small class="text-light opacity-75"><i class="bi bi-geo-alt"></i> Serranía de los Churumbelos</small>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Foto 4 -->
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="comunidad">
+          <div class="glass-card position-relative overflow-hidden rounded-4">
+            <a href="#" class="gallery-zoom-trigger d-block" 
+               data-bs-toggle="modal" 
+               data-bs-target="#lightboxModal"
+               data-img-src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1200&q=85"
+               data-img-title="Tradición y Tejidos Ancestrales"
+               data-img-location="Valle de Sibundoy">
+              <div style="height: 280px;">
+                <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=700&q=80" 
+                     class="w-100 h-100 object-fit-cover" alt="Artesanía y cultura Kamëntsá">
+              </div>
+              <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);">
+                <span class="badge bg-info text-dark mb-1">Gente y Saberes</span>
+                <h6 class="mb-0 fw-bold">Memoria y Simbología</h6>
+                <small class="text-light opacity-75"><i class="bi bi-geo-alt"></i> Valle de Sibundoy</small>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Foto 5 -->
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="fauna">
+          <div class="glass-card position-relative overflow-hidden rounded-4">
+            <a href="#" class="gallery-zoom-trigger d-block" 
+               data-bs-toggle="modal" 
+               data-bs-target="#lightboxModal"
+               data-img-src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=85"
+               data-img-title="Flora Epífita y Orquídeas de Montaña"
+               data-img-location="Sendero Hornoyaco">
+              <div style="height: 280px;">
+                <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=700&q=80" 
+                     class="w-100 h-100 object-fit-cover" alt="Vegetación selvática">
+              </div>
+              <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);">
+                <span class="badge bg-warning text-dark mb-1">Biodiversidad</span>
+                <h6 class="mb-0 fw-bold">Bosque Húmedo Primario</h6>
+                <small class="text-light opacity-75"><i class="bi bi-geo-alt"></i> Sendero Hornoyaco</small>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Foto 6 -->
+        <div class="col-sm-6 col-lg-4 gallery-item" data-category="cascadas">
+          <div class="glass-card position-relative overflow-hidden rounded-4">
+            <a href="#" class="gallery-zoom-trigger d-block" 
+               data-bs-toggle="modal" 
+               data-bs-target="#lightboxModal"
+               data-img-src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85"
+               data-img-title="Paredes Rocosas del Mandiyaco"
+               data-img-location="Cañón del Río Mandiyaco">
+              <div style="height: 280px;">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80" 
+                     class="w-100 h-100 object-fit-cover" alt="Cañón rocoso">
+              </div>
+              <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);">
+                <span class="badge bg-success mb-1">Cascadas y Ríos</span>
+                <h6 class="mb-0 fw-bold">Cañón Milenario</h6>
+                <small class="text-light opacity-75"><i class="bi bi-geo-alt"></i> Río Mandiyaco</small>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Interactivo Lightbox -->
+  <div class="modal fade" id="lightboxModal" tabindex="-1" aria-labelledby="lightboxCaption" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content border-0" style="background: rgba(13, 22, 18, 0.95); backdrop-filter: blur(15px); color: #ffffff;">
+        <div class="modal-header border-0 pb-0">
+          <div>
+            <h5 class="modal-title fw-bold" id="lightboxCaption">Título de la Fotografía</h5>
+            <small class="text-success" id="lightboxLocation"><i class="bi bi-geo-alt"></i> Ubicación</small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar visor"></button>
+        </div>
+        
+        <div class="modal-body text-center p-3 p-md-4 position-relative">
+          <!-- Imagen Principal -->
+          <div class="d-flex align-items-center justify-content-center" style="min-height: 350px; max-height: 70vh;">
+            <img id="lightboxImage" src="" alt="Fotografía ampliada" class="img-fluid rounded-3 shadow-lg" style="max-height: 68vh; object-fit: contain;">
+          </div>
+
+          <!-- Controles de Navegación Anterior / Siguiente -->
+          <button id="lightboxPrev" class="btn btn-outline-light position-absolute top-50 start-0 translate-middle-y ms-3 rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; background: rgba(0,0,0,0.4);" aria-label="Foto anterior">
+            <i class="bi bi-chevron-left fs-4"></i>
+          </button>
+          <button id="lightboxNext" class="btn btn-outline-light position-absolute top-50 end-0 translate-middle-y me-3 rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; background: rgba(0,0,0,0.4);" aria-label="Foto siguiente">
+            <i class="bi bi-chevron-right fs-4"></i>
+          </button>
+        </div>
+
+        <div class="modal-footer border-0 pt-0 text-center justify-content-center">
+          <small class="text-secondary">Usa las flechas del teclado o los botones laterales para navegar entre fotografías.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer global -->
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5 class="text-white fw-bold mb-3">🌿 EcoPutumayo Expeditions</h5>
+          <p class="small text-muted">Organización comunitaria dedicada al ecoturismo y la preservación biocultural del departamento del Putumayo, Colombia.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="text-white fw-semibold mb-3">Navegación</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="destinos.html">Destinos y Rutas</a></li>
+            <li><a href="galeria.html">Galería</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6 class="text-white fw-semibold mb-3">Rutas Populares</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="destinos.html">Cascada Fin del Mundo</a></li>
+            <li><a href="destinos.html">Cañón del Mandiyaco</a></li>
+            <li><a href="destinos.html">Cascada Ojo de Dios</a></li>
+            <li><a href="destinos.html">Cascada Hornoyaco</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h6 class="text-white fw-semibold mb-3">Sede Principal</h6>
+          <p class="small text-muted mb-1"><i class="bi bi-geo-alt"></i> Mocoa, Putumayo - Colombia</p>
+          <p class="small text-muted mb-1"><i class="bi bi-telephone"></i> +57 (311) 555-0199</p>
+          <p class="small text-muted mb-0"><i class="bi bi-envelope"></i> info@ecoputumayo.org</p>
+        </div>
+      </div>
+      <div class="border-top border-secondary-subtle mt-4 pt-3 text-center small text-muted">
+        <p class="mb-0">&copy; 2026 EcoPutumayo Expeditions. Proyecto Académico de Desarrollo Web - Putumayo.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/gallery.js"></script>
+</body>
+</html>
