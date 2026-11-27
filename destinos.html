@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destinos y Rutas | EcoPutumayo Expeditions</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+  
+  <!-- Tipografías de Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Framework Bootstrap 5 e Iconografía -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- Navegación principal del sitio -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top" aria-label="Navegación principal">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="fs-4">🌿</span>
+        <span>EcoPutumayo</span>
+      </a>
+
+      <div class="d-flex align-items-center order-lg-3 gap-2">
+        <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Cambiar modo claro u oscuro" title="Cambiar tema">
+          <i id="theme-icon" class="bi bi-moon-stars-fill"></i>
+        </button>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPrincipal" aria-controls="navbarPrincipal" aria-expanded="false" aria-label="Abrir navegación">
+          <i class="bi bi-list fs-2 text-success"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2" id="navbarPrincipal">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link" href="destinos.html">Destinos y Rutas</a></li>
+          <li class="nav-item"><a class="nav-link" href="galeria.html">Galería</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a href="contacto.html" class="btn btn-eco-accent btn-sm px-3">Reservar Tour</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Encabezado de la página de destinos -->
+  <header class="py-5 text-center position-relative overflow-hidden" style="background: radial-gradient(circle at top, rgba(82, 183, 136, 0.18), transparent 75%);">
+    <div class="container py-lg-3 animate-fade-in">
+      <span class="eco-badge mb-2"><i class="bi bi-compass"></i> Expediciones Guiadas</span>
+      <h1 class="display-5 fw-bold text-success mb-3" style="color: var(--color-primary) !important;">Rutas y Tesoros del Putumayo</h1>
+      <p class="lead text-muted mx-auto" style="max-width: 720px;">
+        Selecciona tu próxima experiencia de inmersión en la selva. Rutas reguladas con aforo controlado para garantizar la conservación del ecosistema.
+      </p>
+
+      <!-- Botones de filtrado interactivo por categoría -->
+      <div class="d-flex flex-wrap justify-content-center gap-2 mt-4" role="group" aria-label="Filtro de rutas">
+        <button type="button" class="btn btn-sm btn-eco-primary filter-btn active" data-filter="all">Todos los Destinos</button>
+        <button type="button" class="btn btn-sm btn-eco-outline filter-btn" data-filter="cascadas">Cascadas y Pozas</button>
+        <button type="button" class="btn btn-sm btn-eco-outline filter-btn" data-filter="geologia">Cañones y Aventura</button>
+        <button type="button" class="btn btn-sm btn-eco-outline filter-btn" data-filter="cultura">Cultura y Fauna</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Listado de tarjetas de rutas ecoturísticas -->
+  <main class="py-5">
+    <div class="container">
+      <div class="row g-4" id="destinos-grid">
+
+        <!-- Destino 1: Cascada Fin del Mundo -->
+        <div class="col-md-6 col-lg-4 destino-item" data-category="cascadas">
+          <div class="glass-card h-100 d-flex flex-column">
+            <div class="position-relative overflow-hidden" style="height: 220px;">
+              <img src="https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?auto=format&fit=crop&w=700&q=80" 
+                   class="w-100 h-100 object-fit-cover" alt="Sendero hacia la Cascada Fin del Mundo">
+              <span class="position-absolute top-0 end-0 m-3 badge bg-success">Exigencia Media</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="eco-badge">Mocoa</span>
+                <span class="text-muted small"><i class="bi bi-clock"></i> 5 - 6 Horas</span>
+              </div>
+              <h4 class="fw-bold mb-2">Cascada Fin del Mundo</h4>
+              <p class="text-muted small flex-grow-1">
+                Caminata por sendero de piedra ancestral, paso por el Pozo Negro y llegada al impresionante mirador del abismo de 75 metros de caída.
+              </p>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                <span class="fw-bold text-success fs-5">$95.000 <small class="text-muted fs-6 fw-normal">COP/pers</small></span>
+                <button type="button" class="btn btn-sm btn-eco-primary" data-bs-toggle="modal" data-bs-target="#modalFinDelMundo">
+                  Ver Itinerario
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destino 2: Cañón del Río Mandiyaco -->
+        <div class="col-md-6 col-lg-4 destino-item" data-category="geologia">
+          <div class="glass-card h-100 d-flex flex-column">
+            <div class="position-relative overflow-hidden" style="height: 220px;">
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80" 
+                   class="w-100 h-100 object-fit-cover" alt="Formaciones rocosas en el Cañón del Mandiyaco">
+              <span class="position-absolute top-0 end-0 m-3 badge bg-info text-dark">Exigencia Baja</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="eco-badge">Límite Cauca / Putumayo</span>
+                <span class="text-muted small"><i class="bi bi-clock"></i> 3 - 4 Horas</span>
+              </div>
+              <h4 class="fw-bold mb-2">Cañón de Mandiyaco</h4>
+              <p class="text-muted small flex-grow-1">
+                Monumento natural de paredes de roca talladas por el agua durante siglos, puente colgante y avistamiento de aves ribereñas.
+              </p>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                <span class="fw-bold text-success fs-5">$75.000 <small class="text-muted fs-6 fw-normal">COP/pers</small></span>
+                <button type="button" class="btn btn-sm btn-eco-primary" data-bs-toggle="modal" data-bs-target="#modalMandiyaco">
+                  Ver Itinerario
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destino 3: Cascada Ojo de Dios -->
+        <div class="col-md-6 col-lg-4 destino-item" data-category="cascadas">
+          <div class="glass-card h-100 d-flex flex-column">
+            <div class="position-relative overflow-hidden" style="height: 220px;">
+              <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=700&q=80" 
+                   class="w-100 h-100 object-fit-cover" alt="Cascada natural Ojo de Dios">
+              <span class="position-absolute top-0 end-0 m-3 badge bg-warning text-dark">Exigencia Alta</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="eco-badge">Vereda San José del Chontayaco</span>
+                <span class="text-muted small"><i class="bi bi-clock"></i> 6 - 7 Horas</span>
+              </div>
+              <h4 class="fw-bold mb-2">Cascada Ojo de Dios</h4>
+              <p class="text-muted small flex-grow-1">
+                Fenómeno geológico donde un potente torrente atraviesa una bóveda natural en la roca madre, rodeado de vegetación virgen.
+              </p>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                <span class="fw-bold text-success fs-5">$110.000 <small class="text-muted fs-6 fw-normal">COP/pers</small></span>
+                <button type="button" class="btn btn-sm btn-eco-primary" data-bs-toggle="modal" data-bs-target="#modalOjoDeDios">
+                  Ver Itinerario
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destino 4: Cascada Hornoyaco -->
+        <div class="col-md-6 col-lg-4 destino-item" data-category="cascadas">
+          <div class="glass-card h-100 d-flex flex-column">
+            <div class="position-relative overflow-hidden" style="height: 220px;">
+              <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=700&q=80" 
+                   class="w-100 h-100 object-fit-cover" alt="Caída de agua Hornoyaco">
+              <span class="position-absolute top-0 end-0 m-3 badge bg-success">Exigencia Media</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="eco-badge">Corregimiento El Pepino</span>
+                <span class="text-muted small"><i class="bi bi-clock"></i> 4 Horas</span>
+              </div>
+              <h4 class="fw-bold mb-2">Cascada Hornoyaco</h4>
+              <p class="text-muted small flex-grow-1">
+                Caída vertical de 55 metros con una profunda piscina natural para baño refrescante, apta para amantes de la fotografía.
+              </p>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                <span class="fw-bold text-success fs-5">$80.000 <small class="text-muted fs-6 fw-normal">COP/pers</small></span>
+                <button type="button" class="btn btn-sm btn-eco-primary" data-bs-toggle="modal" data-bs-target="#modalHornoyaco">
+                  Ver Itinerario
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destino 5: Centro Experimental Amazónico (CEA) -->
+        <div class="col-md-6 col-lg-4 destino-item" data-category="cultura">
+          <div class="glass-card h-100 d-flex flex-column">
+            <div class="position-relative overflow-hidden" style="height: 220px;">
+              <img src="https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=700&q=80" 
+                   class="w-100 h-100 object-fit-cover" alt="Fauna del Centro Experimental Amazónico">
+              <span class="position-absolute top-0 end-0 m-3 badge bg-info text-dark">Familiar / Baja</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="eco-badge">Vía Mocoa - Villagarzón</span>
+                <span class="text-muted small"><i class="bi bi-clock"></i> 3 Horas</span>
+              </div>
+              <h4 class="fw-bold mb-2">Centro Experimental CEA</h4>
+              <p class="text-muted small flex-grow-1">
+                Espacio pedagógico de conservación de fauna silvestre rescatada, jardín botánico de plantas medicinales y banco de semillas.
+              </p>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                <span class="fw-bold text-success fs-5">$50.000 <small class="text-muted fs-6 fw-normal">COP/pers</small></span>
+                <button type="button" class="btn btn-sm btn-eco-primary" data-bs-toggle="modal" data-bs-target="#modalCEA">
+                  Ver Itinerario
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destino 6: Valle de Sibundoy & Saberes Ancestrales -->
+        <div class="col-md-6 col-lg-4 destino-item" data-category="cultura">
+          <div class="glass-card h-100 d-flex flex-column">
+            <div class="position-relative overflow-hidden" style="height: 220px;">
+              <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=700&q=80" 
+                   class="w-100 h-100 object-fit-cover" alt="Artesanías y paisajes del Alto Putumayo">
+              <span class="position-absolute top-0 end-0 m-3 badge bg-info text-dark">Cultural / Baja</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="eco-badge">Alto Putumayo</span>
+                <span class="text-muted small"><i class="bi bi-clock"></i> Día Completo</span>
+              </div>
+              <h4 class="fw-bold mb-2">Valle de Sibundoy</h4>
+              <p class="text-muted small flex-grow-1">
+                Inmersión en las tradiciones de los pueblos Inga y Kamëntsá: tallado en madera, tejidos en telar vertical y medicina tradicional.
+              </p>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                <span class="fw-bold text-success fs-5">$130.000 <small class="text-muted fs-6 fw-normal">COP/pers</small></span>
+                <button type="button" class="btn btn-sm btn-eco-primary" data-bs-toggle="modal" data-bs-target="#modalSibundoy">
+                  Ver Itinerario
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Modales con los itinerarios detallados -->
+
+  <!-- Modal Fin del Mundo -->
+  <div class="modal fade" id="modalFinDelMundo" tabindex="-1" aria-labelledby="labelFinDelMundo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content glass-card border-0">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold" id="labelFinDelMundo"><i class="bi bi-geo-alt-fill text-success"></i> Expedición Cascada Fin del Mundo</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <img src="https://images.unsplash.com/photo-1518457607834-6e8d80c183c5?auto=format&fit=crop&w=600&q=80" 
+                   class="img-fluid rounded-3 mb-3 w-100" alt="Vista del sendero rocoso">
+              <h6 class="fw-bold text-success">Ficha Resumen</h6>
+              <ul class="list-unstyled small text-muted">
+                <li><i class="bi bi-check2 text-success"></i> Distancia a pie: 7 km ida y regreso.</li>
+                <li><i class="bi bi-check2 text-success"></i> Altitud: 600 - 850 m.s.n.m.</li>
+                <li><i class="bi bi-check2 text-success"></i> Horario de ingreso: 7:00 AM a 11:30 AM.</li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <h6 class="fw-bold">Itinerario del Recorrido</h6>
+              <p class="small text-muted">
+                1. Encuentro en la Posada Turística Dantayaco.<br>
+                2. Ascenso por el camino empedrado ancestral con interpretación botánica.<br>
+                3. Descanso e inmersión en la Poza del Indio y Pozo Negro.<br>
+                4. Llegada al mirador de la caída de agua con línea de vida de seguridad.<br>
+                5. Almuerzo típico envuelto en hoja de plátano.
+              </p>
+              <h6 class="fw-bold mt-3">Qué Incluye</h6>
+              <div class="d-flex flex-wrap gap-1 mb-3">
+                <span class="badge bg-success-subtle text-success">Guía Nativo Certificado</span>
+                <span class="badge bg-success-subtle text-success">Póliza Médica</span>
+                <span class="badge bg-success-subtle text-success">Entrada a Reserva</span>
+                <span class="badge bg-success-subtle text-success">Almuerzo Campesino</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+          <a href="contacto.html" class="btn btn-eco-accent btn-sm">Solicitar Reserva</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Mandiyaco -->
+  <div class="modal fade" id="modalMandiyaco" tabindex="-1" aria-labelledby="labelMandiyaco" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content glass-card border-0">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold" id="labelMandiyaco"><i class="bi bi-geo-alt-fill text-info"></i> Cañón del Río Mandiyaco</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="text-muted">
+            Una travesía serena a través de impresionantes hendiduras geológicas donde el río se estrecha en un cauce rocoso de gran belleza paisajística.
+          </p>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <strong class="small d-block mb-1">Actividades Principales:</strong>
+              <ul class="small text-muted ps-3">
+                <li>Paso sobre el puente colgante peatonal.</li>
+                <li>Caminata corta por bosque de transición andino-amazónico.</li>
+                <li>Observación de orquídeas silvestres y mariposas Morpho.</li>
+              </ul>
+            </div>
+            <div class="col-sm-6">
+              <strong class="small d-block mb-1">Recomendaciones:</strong>
+              <ul class="small text-muted ps-3">
+                <li>Apto para adultos mayores y niños acompañados.</li>
+                <li>Llevar calzado cómodo y protección contra el sol.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+          <a href="contacto.html" class="btn btn-eco-accent btn-sm">Solicitar Reserva</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ojo de Dios -->
+  <div class="modal fade" id="modalOjoDeDios" tabindex="-1" aria-labelledby="labelOjoDeDios" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content glass-card border-0">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold" id="labelOjoDeDios"><i class="bi bi-geo-alt-fill text-warning"></i> Expedición Ojo de Dios</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="text-muted">
+            Ruta exigente para viajeros con espíritu de aventura. El trayecto cruza selva tupida hasta alcanzar el túnel natural por el que desciende la cascada.
+          </p>
+          <div class="bg-warning-subtle text-dark p-3 rounded-3 small mb-3">
+            <i class="bi bi-exclamation-triangle-fill text-warning me-1"></i> Se requiere buen estado físico para superar tramos con pendiente y barro durante épocas de lluvias.
+          </div>
+          <h6 class="fw-bold">Detalles de Operación:</h6>
+          <p class="small text-muted mb-0">
+            Incluye traslado desde Mocoa en campero 4x4, guía certificado en áreas agrestes, ración de marcha energética y póliza de asistencia.
+          </p>
+        </div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+          <a href="contacto.html" class="btn btn-eco-accent btn-sm">Solicitar Reserva</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Hornoyaco -->
+  <div class="modal fade" id="modalHornoyaco" tabindex="-1" aria-labelledby="labelHornoyaco" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-card border-0">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold" id="labelHornoyaco">Cascada Hornoyaco</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="text-muted small">
+            Ubicada a corta distancia de la vía nacional, esta cascada ofrece una poza de aguas templadas ideal para hidroterapia y descanso rodeado de selva primaria.
+          </p>
+          <ul class="small text-muted ps-3 mb-0">
+            <li>Caminata aproximada: 45 minutos por trayecto.</li>
+            <li>Tarifa incluye guía local y acceso a la finca campesina.</li>
+          </ul>
+        </div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+          <a href="contacto.html" class="btn btn-eco-accent btn-sm">Solicitar Reserva</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal CEA -->
+  <div class="modal fade" id="modalCEA" tabindex="-1" aria-labelledby="labelCEA" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-card border-0">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold" id="labelCEA">Centro Experimental Amazónico</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="text-muted small">
+            Instalaciones administradas por la corporación ambiental Corpoamazonia dedicadas a la recuperación de especies como la danta amazónica, monos churucos y felinos silvestres.
+          </p>
+          <p class="small text-muted mb-0">
+            La visita apoya directamente la compra de suplementos alimenticios y medicamentos para la rehabilitación de los animales.
+          </p>
+        </div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+          <a href="contacto.html" class="btn btn-eco-accent btn-sm">Solicitar Reserva</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Sibundoy -->
+  <div class="modal fade" id="modalSibundoy" tabindex="-1" aria-labelledby="labelSibundoy" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-card border-0">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold" id="labelSibundoy">Valle de Sibundoy & Pueblos Originarios</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="text-muted small">
+            Un recorrido por los municipios de Santiago, Colón, Sibundoy y San Francisco. Incluye visita a talleres de máscaras tradicionales del carnaval y diálogo de saberes con taitas y mayoras.
+          </p>
+          <p class="small text-muted mb-0">
+            Incluye almuerzo gastronómico andino-amazónico y muestra artesanal en chaquira y lana de oveja.
+          </p>
+        </div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+          <a href="contacto.html" class="btn btn-eco-accent btn-sm">Solicitar Reserva</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer global -->
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5 class="text-white fw-bold mb-3">🌿 EcoPutumayo Expeditions</h5>
+          <p class="small text-muted">Organización comunitaria dedicada al ecoturismo y la preservación biocultural del departamento del Putumayo, Colombia.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="text-white fw-semibold mb-3">Navegación</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="destinos.html">Destinos y Rutas</a></li>
+            <li><a href="galeria.html">Galería</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6 class="text-white fw-semibold mb-3">Rutas Populares</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="destinos.html">Cascada Fin del Mundo</a></li>
+            <li><a href="destinos.html">Cañón del Mandiyaco</a></li>
+            <li><a href="destinos.html">Cascada Ojo de Dios</a></li>
+            <li><a href="destinos.html">Cascada Hornoyaco</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h6 class="text-white fw-semibold mb-3">Sede Principal</h6>
+          <p class="small text-muted mb-1"><i class="bi bi-geo-alt"></i> Mocoa, Putumayo - Colombia</p>
+          <p class="small text-muted mb-1"><i class="bi bi-telephone"></i> +57 (311) 555-0199</p>
+          <p class="small text-muted mb-0"><i class="bi bi-envelope"></i> info@ecoputumayo.org</p>
+        </div>
+      </div>
+      <div class="border-top border-secondary-subtle mt-4 pt-3 text-center small text-muted">
+        <p class="mb-0">&copy; 2026 EcoPutumayo Expeditions. Proyecto Académico de Desarrollo Web - Putumayo.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts funcionales -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <!-- Script específico para filtrado dinámico de destinos -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const destinoCards = document.querySelectorAll('.destino-item');
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          // Actualización visual de botón seleccionado
+          filterButtons.forEach(btn => {
+            btn.classList.remove('btn-eco-primary', 'active');
+            btn.classList.add('btn-eco-outline');
+          });
+          button.classList.remove('btn-eco-outline');
+          button.classList.add('btn-eco-primary', 'active');
+
+          const selectedCategory = button.getAttribute('data-filter');
+
+          // Filtrado de las tarjetas en el DOM
+          destinoCards.forEach(card => {
+            const cardCategory = card.getAttribute('data-category');
+            if (selectedCategory === 'all' || selectedCategory === cardCategory) {
+              card.style.display = 'block';
+              card.classList.add('animate-fade-in');
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
