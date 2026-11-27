@@ -15,11 +15,11 @@
   --bg-surface: #ffffff;
   --bg-surface-elevated: #f0f4f1;
   --text-main: #1f2937;
-  --text-muted: #6b7280;
+  --text-muted: #4b5563;
   --border-color: #e5e7eb;
   --card-shadow: 0 10px 25px -5px rgba(27, 67, 50, 0.08), 0 8px 10px -6px rgba(27, 67, 50, 0.04);
   --card-shadow-hover: 0 20px 30px -10px rgba(27, 67, 50, 0.15), 0 10px 15px -5px rgba(27, 67, 50, 0.08);
-  --nav-bg: rgba(255, 255, 255, 0.92);
+  --nav-bg: rgba(255, 255, 255, 0.95);
 
   /* Transición global para tema */
   --transition-theme: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
@@ -28,17 +28,17 @@
   --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Modo Oscuro (Persistente con LocalStorage) */
+/* Modo Oscuro (Persistente con LocalStorage) - Alto contraste y legibilidad optimizada */
 [data-theme="dark"] {
-  --bg-main: #0d1612;
-  --bg-surface: #14221c;
-  --bg-surface-elevated: #1b2e26;
-  --text-main: #f3f4f6;
-  --text-muted: #9ca3af;
-  --border-color: #273e34;
-  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-  --card-shadow-hover: 0 20px 30px -10px rgba(82, 183, 136, 0.2);
-  --nav-bg: rgba(13, 22, 18, 0.94);
+  --bg-main: #0b1510;
+  --bg-surface: #13221b;
+  --bg-surface-elevated: #1a2e24;
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --border-color: #2e4a3c;
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+  --card-shadow-hover: 0 20px 30px -10px rgba(82, 183, 136, 0.25);
+  --nav-bg: rgba(11, 21, 16, 0.96);
 }
 
 /* ==========================================================================
@@ -59,13 +59,61 @@ h1, h2, h3, h4, h5, h6, .brand-font {
   letter-spacing: -0.02em;
 }
 
+[data-theme="dark"] h1, 
+[data-theme="dark"] h2, 
+[data-theme="dark"] h3, 
+[data-theme="dark"] h4, 
+[data-theme="dark"] h5, 
+[data-theme="dark"] h6 {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* Inputs de formulario y selects en modo oscuro */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  background-color: #1a2e24;
+  border-color: #2e4a3c;
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+  background-color: #1f372b;
+  border-color: var(--color-accent);
+  color: #ffffff;
+  box-shadow: 0 0 0 0.25rem rgba(82, 183, 136, 0.25);
+}
+
+[data-theme="dark"] .form-label {
+  color: #e2e8f0;
+}
+
+/* Acordeón en modo oscuro */
+[data-theme="dark"] .accordion-item {
+  background-color: #13221b !important;
+  border: 1px solid #2e4a3c !important;
+}
+
+[data-theme="dark"] .accordion-button {
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .accordion-button:not(.collapsed) {
+  background-color: #1a2e24 !important;
+  color: var(--color-accent) !important;
+}
+
 /* ==========================================================================
    Barra de Navegación Profesional & Flotante
    ========================================================================== */
 .navbar-custom {
   background-color: var(--nav-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-color);
   transition: var(--transition-theme), padding 0.3s ease;
   padding: 0.85rem 1rem;
@@ -73,7 +121,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 
 .navbar-custom.scrolled {
   padding: 0.5rem 1rem;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
 .navbar-brand {
@@ -93,7 +141,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
   color: var(--text-main) !important;
   font-weight: 500;
   position: relative;
-  padding: 0.5rem 1rem !important;
+  padding: 0.5rem 0.9rem !important;
   transition: color 0.2s ease;
 }
 
@@ -105,8 +153,8 @@ h1, h2, h3, h4, h5, h6, .brand-font {
   content: '';
   position: absolute;
   bottom: 0.2rem;
-  left: 1rem;
-  right: 1rem;
+  left: 0.9rem;
+  right: 0.9rem;
   height: 2px;
   background-color: var(--color-accent);
   transform: scaleX(0);
@@ -119,14 +167,14 @@ h1, h2, h3, h4, h5, h6, .brand-font {
   transform-origin: left;
 }
 
-/* Botón Interruptor Modo Oscuro */
+/* Botón Interruptor Modo Oscuro con espaciado amplio y confortable */
 .theme-toggle-btn {
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-color);
   color: var(--text-main);
   border-radius: 50px;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -135,13 +183,13 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 }
 
 .theme-toggle-btn:hover {
-  transform: rotate(15deg) scale(1.05);
+  transform: rotate(15deg) scale(1.06);
   background: var(--color-accent);
   color: #ffffff;
 }
 
 /* ==========================================================================
-   Tarjetas & Contenedores Modernos (Sin aspecto genérico)
+   Tarjetas & Contenedores Modernos
    ========================================================================== */
 .glass-card {
   background: var(--bg-surface);
@@ -153,7 +201,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 }
 
 .glass-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-5px);
   box-shadow: var(--card-shadow-hover);
   border-color: var(--color-accent);
 }
@@ -163,7 +211,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
    ========================================================================== */
 .btn-eco-primary {
   background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
-  color: #ffffff;
+  color: #ffffff !important;
   border: none;
   font-weight: 600;
   padding: 0.7rem 1.6rem;
@@ -174,24 +222,24 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 
 .btn-eco-primary:hover {
   background: linear-gradient(135deg, var(--color-accent), var(--color-primary-light));
-  color: #ffffff;
+  color: #ffffff !important;
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(82, 183, 136, 0.4);
 }
 
 .btn-eco-accent {
   background: linear-gradient(135deg, var(--color-accent-warm), var(--color-accent-gold));
-  color: #1b4332;
+  color: #1b4332 !important;
   font-weight: 700;
   border: none;
-  padding: 0.7rem 1.6rem;
+  padding: 0.65rem 1.4rem;
   border-radius: 0.6rem;
   box-shadow: 0 4px 14px rgba(212, 163, 115, 0.3);
   transition: var(--transition-smooth);
 }
 
 .btn-eco-accent:hover {
-  color: #0d1612;
+  color: #0b1510 !important;
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(233, 196, 106, 0.45);
 }
@@ -208,17 +256,17 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 
 .btn-eco-outline:hover {
   background: var(--color-accent);
-  color: #ffffff;
+  color: #ffffff !important;
   transform: translateY(-2px);
 }
 
 /* Badges / Etiquetas */
 .eco-badge {
   background-color: rgba(82, 183, 136, 0.15);
-  color: var(--color-accent);
+  color: #1b4332;
   font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.35rem 0.8rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
   border-radius: 50px;
   display: inline-block;
   letter-spacing: 0.03em;
@@ -231,12 +279,12 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 }
 
 /* ==========================================================================
-   Animaciones Suaves y Elegantes (Anti-saturación)
+   Animaciones Suaves y Elegantes
    ========================================================================== */
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -245,28 +293,18 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 }
 
 .animate-fade-in {
-  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .delay-100 { animation-delay: 100ms; }
 .delay-200 { animation-delay: 200ms; }
 .delay-300 { animation-delay: 300ms; }
 
-/* Efecto de brillo de agua / sutil pulso */
-@keyframes gentlePulse {
-  0%, 100% { opacity: 0.9; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.02); }
-}
-
-.pulse-subtle {
-  animation: gentlePulse 4s infinite ease-in-out;
-}
-
 /* ==========================================================================
    Footer
    ========================================================================== */
 .footer-custom {
-  background-color: #0b1a13;
+  background-color: #08120d;
   color: #cbd5e1;
   border-top: 2px solid #1b4332;
   padding: 3.5rem 0 1.5rem;
